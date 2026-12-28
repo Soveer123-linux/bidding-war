@@ -104,7 +104,7 @@
   @keyframes glow { 0% { box-shadow:0 0 0 0 #f2c94c; } 50% { box-shadow:0 0 40px 10px #f2c94c88; } 100% { box-shadow:none; } }
   .feed { max-height:420px; overflow:auto; }
   .ev { padding:7px 10px; border-radius:8px; margin:4px 0; background:#0d2619; }
-  .ev.goal { background:#3b3412; border-left:4px solid var(--gold); font-size:1.05rem; }
+  .ev.t-goal { background:#3b3412; border-left:4px solid var(--gold); font-size:1.05rem; }
   .ev .m { display:inline-block; width:48px; color:var(--dim); font-weight:700; }
   @media (max-width: 600px) {
     #app { padding:calc(10px + env(safe-area-inset-top)) 10px 40px; }
@@ -130,57 +130,171 @@
   .mrow input { flex:1; min-width:0; max-width:260px; }
   .mrow select { flex:none; }
   button { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
-  /* ---- phone sideways (for AirPlay to the TV) ---- */
+  /* ---- screen grid: c1 / c2 / c3 ---- */
+  .tv { display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr) 380px; grid-template-rows:auto 1fr; grid-template-areas:"c1 c3" "c2 c3"; }
+  .c1 { grid-area:c1; } .c2 { grid-area:c2; } .c3 { grid-area:c3; }
+  .tv-setup { grid-template-columns:1fr 1fr; grid-template-areas:"c1 c1" "c2 c3"; grid-template-rows:auto auto; }
+  .tv-wide1 { grid-template-areas:"c1 c3" "c1 c3"; }
+  .tv-res { grid-template-columns:1fr; grid-template-areas:"c1" "c3"; grid-template-rows:auto auto; }
+  .tv-tour { grid-template-columns:1fr 1fr; grid-template-areas:"c1 c1" "c2 c3"; grid-template-rows:auto auto; }
+  .boardg.wide { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .kv { display:flex; justify-content:space-between; gap:10px; padding:3px 0; border-bottom:1px dashed #1f4a3366; }
+  .kv b { text-align:right; }
+  .moneybar { display:grid; grid-template-columns:70px 1fr 48px; gap:8px; align-items:center; margin:3px 0; font-size:.9rem; }
+  .moneybar span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .moneybar div { height:8px; background:#0d2619; border-radius:4px; overflow:hidden; }
+  .moneybar i { display:block; height:100%; background:var(--acc); }
+  .fx { display:grid; grid-template-columns:1fr auto 1fr auto; gap:8px; padding:5px 8px; border-radius:6px; margin:3px 0; background:#0d2619; align-items:center; }
+  .fx span:nth-child(3) { text-align:right; }
+  .fx.now { background:#1a4630; }
+  .fx em { color:var(--bad); font-style:normal; font-weight:800; font-size:.75rem; }
+  .fx b { text-align:center; min-width:34px; }
+  .sn { display:none; }
+  .lineups .mgr { margin-bottom:10px; }
+  .tips { margin-top:14px; }
+  .lsonly { display:none; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pair > .panel { margin-bottom:0; }
+  @media (max-width:900px) { .tv { display:block; } }
+  @media (max-width:600px) { .xtra { display:none; } }
+
+  /* ---- phone sideways (AirPlay to the TV): everything on one screen, no page scrolling ---- */
   @media (orientation: landscape) and (max-height: 520px) {
-    #app { max-width:none; padding:6px calc(12px + env(safe-area-inset-right)) 16px calc(12px + env(safe-area-inset-left)); }
+    html, body { height:100%; overflow:hidden; }
+    #app { max-width:none; height:100vh; height:100dvh; display:flex; flex-direction:column; padding:6px calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left)); }
+    .topbar { flex:none; margin-bottom:6px; }
+    .topbar h1 { font-size:1.15rem !important; margin:0; }
+    .topbar h1 svg.crest { height:28px !important; }
+    .topbar button, .topbar .pill { padding:4px 10px; font-size:.85rem; }
+    .topbar button.big { padding:6px 14px; font-size:.95rem; }
+    .tv { flex:1; min-height:0; display:grid !important; gap:8px; grid-template-rows:100% !important; grid-template-columns:225px minmax(0,1fr) 270px; grid-template-areas:"c1 c2 c3" !important; }
+    .tv > div { min-height:0; height:100%; overflow-y:auto; overflow-x:hidden; }
+    .tv-setup { grid-template-columns:215px minmax(0,1.25fr) minmax(0,1fr); }
+    .tv-setup .c3 select { max-width:160px; }
+    .tv-many { grid-template-columns:195px minmax(0,1fr) 330px; }
+    .tv-many .ml { display:none; }
+    .tv-many .steps button { padding:5px 6px; font-size:.8rem; }
+    .tv-many #custom { width:58px !important; }
+    .tv-many .bidder { padding:6px 4px; }
+    button.sold, .soldrow button { white-space:nowrap; }
+    .tv-tour .c1 .row { flex-wrap:nowrap; gap:6px; }
+    .tv-tour .c1 .row button { padding:7px 10px; font-size:.85rem; }
+    .boardg.wide > .panel { grid-column:span 2; margin:0; }
+    .tv-many .boardg { grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .tv-many .mgr .slot > span:last-child { display:none; }
+    .tv-wide1 { grid-template-areas:"c1 c1 c3" !important; }
+    .tv-res { grid-template-columns:330px minmax(0,1fr); grid-template-areas:"c1 c3" !important; }
+    .tv-match { grid-template-columns:240px minmax(0,1fr) 250px; }
+    .tv-tour { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr); }
+    .xtra { display:block !important; }
     h1 { font-size:1.2rem; margin:.1em 0; }
-    .sub { margin-bottom:.6em; }
-    .center > svg.crest { height:80px !important; }
-    .topbar { margin-bottom:4px; }
-    .topbar h1 svg.crest { height:30px !important; }
-    .pill { padding:2px 10px; }
-    .topbar button { padding:6px 12px; }
-    .layout { grid-template-columns: 1fr 290px; gap:10px; }
-    .layout > div:last-child { max-height:calc(100vh - 60px); overflow:auto; }
-    .panel { padding:10px; margin-bottom:8px; }
-    .stage { gap:14px; flex-wrap:nowrap; }
-    .card { width:110px; padding:6px; border-radius:12px; }
-    .card .ovr { font-size:1.5rem; }
-    .card .name { font-size:.8rem; margin:3px 0 1px; }
-    .card .flag { font-size:1rem; }
-    .price { min-width:0; }
-    .price .amt { font-size:2.8rem; }
-    .price .who { font-size:1.1rem; margin-top:2px; }
-    .price .timer { margin-top:2px; }
-    .steps { margin-top:6px; flex-wrap:nowrap; }
-    .steps button { padding:4px 10px; }
+    h2 { font-size:.95rem; margin:0 0 6px; }
+    .sub { margin-bottom:.5em; font-size:.85rem; }
+    .panel { padding:8px 10px; margin-bottom:8px; border-radius:10px; }
+    .hint { font-size:.78rem; }
+    .kv { font-size:.8rem; padding:2px 0; }
+    .center > svg.crest { height:70px !important; }
+    .tips { font-size:.72rem; padding-left:16px; margin-top:8px; }
+    .row { margin:5px 0; }
+    .mrow input { padding:6px 8px; }
+    select, input { padding:5px 6px; font-size:16px; }
+    .mrow select { max-width:104px; flex:none; }
+    .mrow input { min-width:70px; flex:1; }
+    .mrow button { padding:6px 10px; }
+    .tips li:nth-child(n+3) { display:none; }
+    .tv-setup .c3 .row { margin:3px 0; }
+    .tv-setup .c3 .row .hint { display:none; }
+    .stage { gap:8px; flex-wrap:nowrap; justify-content:space-between; }
+    .card { width:100px; padding:6px; border-radius:10px; }
+    .card .ovr { font-size:1.4rem; }
+    .card .pos { font-size:.75rem; }
+    .card .name { font-size:.75rem; margin:2px 0 1px; }
+    .card div:not([class]) { font-size:.68rem; }
+    .card .flag { font-size:.95rem; }
+    .price { min-width:0; flex:1; }
+    .price .amt { font-size:2.3rem; }
+    .price .who { font-size:1rem; margin-top:2px; }
+    .price .timer { margin-top:2px; font-size:.85rem; }
+    .price .timer.hot { font-size:1rem; }
+    .history { font-size:.72rem; margin-top:4px; }
+    .steps { margin-top:0; flex-wrap:nowrap; gap:4px; }
+    .steps button { padding:6px 8px; font-size:.85rem; }
     .steps .lbl { display:none; }
-    #custom { width:80px !important; padding:4px 6px; }
-    .chint { min-height:0 !important; font-size:.75rem; }
-    .card div:not([class]) { font-size:.75rem; }
-    .layout > div:first-child > .panel:first-child { padding:8px 10px; }
-    .layout > div:first-child > .panel:first-child .row { margin:6px 0 0; }
-    .bidders { grid-template-columns:repeat(auto-fill,minmax(115px,1fr)); gap:6px; margin-top:6px; }
-    .bidder { padding:7px 6px; }
-    .bidder .nm { font-size:1rem; }
-    .bidder .meta { font-size:.75rem; }
+    #custom { width:72px !important; padding:5px; }
+    .chint { min-height:0 !important; font-size:.72rem; margin:2px 0; }
+    .bidders { grid-template-columns:repeat(2,1fr); gap:6px; margin-top:4px; }
+    .bidder { padding:7px 4px; border-radius:10px; }
+    .bidder .nm { font-size:.95rem; }
+    .bidder .meta { font-size:.7rem; }
     .bidder .key { display:none; }
-    button.sold { font-size:1rem; padding:9px 16px; }
-    button.big { font-size:1rem; padding:10px 16px; }
-    .history { margin-top:4px; }
-    .mgr { font-size:.78rem; padding:6px 8px; margin-bottom:6px; }
-    .options .card { width:130px; }
-    .banner { padding:8px; margin-top:8px; }
-    .banner b { font-size:1.2rem; }
-    .scoreline .team { font-size:1.1rem; }
-    .score { font-size:2.6rem; min-width:120px; }
-    .clock { font-size:1.1rem; }
-    .goalbig { font-size:1.8rem; margin-top:4px; }
-    .feed { max-height:calc(100vh - 250px); min-height:90px; }
-    .ev { padding:5px 8px; font-size:.85rem; }
-    td, th { padding:3px 6px; font-size:.85rem; }
-    input, select { font-size:16px; }
-    .champ { font-size:1.8rem; }
+    .soldrow { margin-top:8px !important; flex-wrap:nowrap; }
+    button.sold { font-size:.95rem; padding:9px 12px; }
+    button.big { font-size:.95rem; padding:9px 14px; }
+    button { padding:7px 12px; }
+    .sqh { display:none; }
+    .boardg { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; }
+    .boardg .mgr { min-width:0; }
+    .boardg.wide + .panel { margin-top:8px; }
+    .slot .n { min-width:0; }
+    .pair { gap:8px; }
+    .boardg.wide { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+    .mgr { font-size:.7rem; padding:5px 6px; margin:0; border-radius:8px; }
+    .mgr h3 { font-size:.78rem; flex-wrap:wrap; gap:0 6px; margin-bottom:2px; }
+    .mgr h3 .hint { font-size:.66rem; }
+    .slot { padding:1px 0; }
+    .slot .p { width:26px; }
+    .fn { display:none; } .sn { display:inline; }
+    .moneybar { grid-template-columns:56px 1fr 38px; font-size:.75rem; gap:6px; }
+    .banner { padding:6px; margin-top:6px; }
+    .banner b { font-size:1rem; }
+    .options .card { width:110px; }
+    .options { gap:8px; }
+    .scoreline { gap:6px; }
+    .scoreline .team { font-size:.95rem; }
+    .score { font-size:2.2rem; min-width:80px; }
+    .clock { font-size:1rem; }
+    .bar { margin-top:4px; }
+    .goalbig { font-size:1.3rem; margin-top:4px; }
+    .c2 > .panel.grow { height:100%; margin:0; display:flex; flex-direction:column; }
+    .feed { flex:1; min-height:0; max-height:none; overflow-y:auto; }
+    .ev { padding:4px 6px; font-size:.78rem; margin:3px 0; }
+    .ev .m { width:36px; }
+    .ev.t-goal { font-size:.85rem; }
+    td, th { padding:2px 4px; font-size:.75rem; }
+    .fx { font-size:.75rem; padding:3px 6px; gap:4px; }
+    .lineups { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .champ { font-size:1.6rem; }
+    .lsonly { display:inline-block !important; }
+    .notls { display:none !important; }
+  }
+
+  /* small iPhones sideways (SE / mini) */
+  @media (orientation: landscape) and (max-height: 520px) and (max-width: 760px) {
+    .tv { grid-template-columns:150px minmax(0,1fr) 235px; }
+    .tv-many { grid-template-columns:150px minmax(0,1fr) 290px; }
+    .tv-match { grid-template-columns:200px minmax(0,1fr) 215px; }
+    .tv-setup { grid-template-columns:165px minmax(0,1.35fr) minmax(0,1fr); }
+    .tv-setup .tips { display:none; }
+    .tv-setup .c3 .row { flex-wrap:nowrap; gap:6px; font-size:.85rem; }
+    .tv-setup .c3 select { max-width:118px; min-width:0; }
+    .mrow select { max-width:92px; }
+    .mrow { gap:5px; }
+    .tv-res { grid-template-columns:280px minmax(0,1fr); }
+    .stage { flex-direction:column; gap:4px; }
+    .price .amt { font-size:2rem; }
+    .c1 .info { display:none !important; }
+    .boardg .slot > span:last-child { display:none; }
+    .bidder .ml { display:none; }
+    .steps button { padding:5px 6px; font-size:.8rem; }
+    #custom { width:56px !important; }
+    .lineups { grid-template-columns:1fr; }
+    .scoreline .team { font-size:.85rem; }
+    .score { font-size:1.9rem; min-width:64px; }
+  }
+  @media (min-width: 1100px) {
+    .tv-match { grid-template-columns:340px minmax(0,1fr) 340px; grid-template-areas:"c1 c2 c3"; grid-template-rows:auto; }
+    .tv-match .score { font-size:3.4rem; min-width:0; }
+    .tv-match .scoreline .team { font-size:1.2rem; overflow:hidden; text-overflow:ellipsis; }
   }
 </style>
 </head>
@@ -355,12 +469,12 @@ function squadHTML(m, highlightPos){
     const list = m.squad.filter(e => e.p.pos === pos);
     const i = used[pos] = (used[pos] ?? -1) + 1;
     const e = list[i];
-    return e ? `<div class="slot"><span class="p">${pos}</span><span class="n">${e.p.f} ${esc(e.p.n)} (${e.p.r})</span><span>${e.price}M</span></div>`
+    return e ? `<div class="slot"><span class="p">${pos}</span><span class="n"><span class="fn">${e.p.f} ${esc(e.p.n)} (${e.p.r})</span><span class="sn">${esc(shortName(e.p.n))} <b>${e.p.r}</b></span></span><span>${e.price}M</span></div>`
              : `<div class="slot empty ${pos===highlightPos?"need":""}"><span class="p">${pos}</span><span class="n">—</span><span></span></div>`;
   }).join("");
 }
 function board(highlightPos){
-  return S.mgrs.map(m => `<div class="mgr"><h3><span>${esc(m.name)} <span class="hint">${m.form.split("").join("-")}</span></span><span><span class="money">${m.budget}M</span> <span class="hint">· max ${left(m)?maxBid(m):0}M</span></span></h3>
+  return S.mgrs.map(m => `<div class="mgr"><h3><span>${esc(m.name)} <span class="hint">${m.form.split("").join("-")}</span></span><span><span class="money">${m.budget}M</span> ${left(m) ? `<span class="hint">max ${maxBid(m)}M</span>` : `<span class="hint">✓ full</span>`}</span></h3>
     ${squadHTML(m, highlightPos)}</div>`).join("");
 }
 
@@ -591,93 +705,192 @@ function clockText(min, M){
   return min > 90 ? `90+${min-90}'` : `${min}'`;
 }
 
+// ---------- Extra info panels (they fill the empty space sideways) ----------
+const SHORT = {"Vinícius Júnior":"Vinícius","Son Heung-min":"Son","Marc-André ter Stegen":"ter Stegen","Micky van de Ven":"van de Ven",
+  "Virgil van Dijk":"van Dijk","Kevin De Bruyne":"De Bruyne","Frenkie de Jong":"de Jong","Trent Alexander-Arnold":"Trent","Alexis Mac Allister":"Mac Allister",
+  "Emiliano Martínez":"Dibu","Lautaro Martínez":"Lautaro","Julián Álvarez":"Álvarez","Luis Díaz":"L. Díaz","Theo Hernández":"Theo"};
+const shortName = n => SHORT[n] || (n.includes(" ") ? n.split(" ").slice(-1)[0] : n);
+const signings = () => S.mgrs.flatMap((m,i) => m.squad.filter(e => e.p.id >= 0).map(e => ({...e, m:i})));
+const startBudget = () => S.budget0 || Math.max(...S.mgrs.map(m => m.budget + m.squad.reduce((a,e)=>a+e.price,0)));
+
+function lotInfo(p){
+  const needers = S.mgrs.filter(m => needs(m,p.pos) > 0);
+  const soon = [...S.queue, ...S.unsold].map(id => PLAYERS[id]).filter(x => x.pos === p.pos).sort((a,b) => b.r - a.r).slice(0,3);
+  const paid = signings().filter(e => e.p.pos === p.pos), avg = paid.length ? (paid.reduce((a,e)=>a+e.price,0)/paid.length).toFixed(1) : "—";
+  return `<div class="panel xtra info"><h2>About this lot</h2>
+    <div class="kv"><span>Need a ${p.pos}</span><b>${needers.map(m=>esc(m.name)).join(", ") || "nobody"}</b></div>
+    <div class="kv"><span>Avg ${p.pos} price</span><b>${avg}${paid.length?"M":""}</b></div>
+    <div class="kv"><span>Richest bidder</span><b>${needers.length ? (m => `${esc(m.name)} ${m.budget}M`)(needers.slice().sort((a,b)=>b.budget-a.budget)[0]) : "—"}</b></div>
+    <div class="hint" style="margin-top:6px">Best ${p.pos}s still to come</div>
+    ${soon.length ? soon.map(x=>`<div class="kv"><span>${x.f} ${esc(x.n)}</span><b>${x.r}</b></div>`).join("") : `<div class="hint">None, this is the last one!</div>`}</div>`;
+}
+function recentSales(n){
+  return S.log.length ? `<div class="panel xtra"><h2>Recent sales</h2><div class="hint">${S.log.slice(0,n).map(esc).join("<br>")}</div></div>` : "";
+}
+function draftStats(){
+  const all = signings(); if (!all.length) return "";
+  const dear = all.slice().sort((a,b)=>b.price-a.price)[0];
+  const steal = all.slice().sort((a,b)=>(b.p.r/b.price)-(a.p.r/a.price) || b.p.r-a.p.r)[0];
+  const sb = startBudget();
+  return `<div class="panel xtra"><h2>Auction so far</h2>
+    <div class="kv"><span>💰 Most expensive</span><b>${esc(shortName(dear.p.n))} ${dear.price}M <span class="hint">(${esc(S.mgrs[dear.m].name)})</span></b></div>
+    <div class="kv"><span>🤑 Biggest steal</span><b>${esc(shortName(steal.p.n))} ${steal.p.r} for ${steal.price}M <span class="hint">(${esc(S.mgrs[steal.m].name)})</span></b></div>
+    <div class="hint" style="margin:8px 0 4px">Money left</div>
+    ${S.mgrs.slice().sort((a,b)=>b.budget-a.budget).map(m=>`<div class="moneybar"><span>${esc(m.name)}</span><div><i style="width:${Math.max(2, m.budget/sb*100)}%"></i></div><b>${m.budget}M</b></div>`).join("")}
+  </div>`;
+}
+function auctionAwards(){
+  const all = signings(); if (!all.length) return "";
+  const spent = S.mgrs.map((m,i)=>({i, s: m.squad.reduce((a,e)=>a+e.price,0)})).sort((a,b)=>b.s-a.s);
+  const dear = all.slice().sort((a,b)=>b.price-a.price)[0], best = all.slice().sort((a,b)=>b.p.r-a.p.r)[0];
+  const steal = all.slice().sort((a,b)=>(b.p.r/b.price)-(a.p.r/a.price) || b.p.r-a.p.r)[0];
+  return `<div class="panel xtra"><h2>Auction awards</h2>
+    <div class="kv"><span>💸 Biggest spender</span><b>${esc(S.mgrs[spent[0].i].name)} (${spent[0].s}M)</b></div>
+    <div class="kv"><span>🐷 Tightest wallet</span><b>${esc(S.mgrs[spent[spent.length-1].i].name)} (${spent[spent.length-1].s}M)</b></div>
+    <div class="kv"><span>💰 Priciest player</span><b>${esc(shortName(dear.p.n))} ${dear.price}M</b></div>
+    <div class="kv"><span>⭐ Best player</span><b>${esc(shortName(best.p.n))} ${best.p.r}</b></div>
+    <div class="kv"><span>🤑 Biggest steal</span><b>${esc(shortName(steal.p.n))} for ${steal.price}M</b></div></div>`;
+}
+function fixtureList(){
+  const T = S.tour;
+  return `<div class="panel xtra"><h2>Fixtures</h2>${T.fx.map((x,k)=>{
+    const now = k === T.idx, played = k < T.idx || (now && live.done);
+    const s = now && !live.done ? scoreAt(x, live.shown) : [x.ga, x.gb];
+    return `<div class="fx ${now?"now":""}"><span>${esc(S.mgrs[x.a].name)}</span><b>${played || now ? `${s[0]}–${s[1]}` : "vs"}</b><span>${esc(S.mgrs[x.b].name)}</span>${now && !live.done ? `<em>LIVE</em>` : ""}</div>`;
+  }).join("")}</div>`;
+}
+function seasonAwards(table){
+  const T = S.tour;
+  const att = table.slice().sort((a,b)=>b.gf-a.gf)[0], def = table.slice().sort((a,b)=>a.ga-b.ga)[0];
+  const big = T.fx.slice().sort((a,b)=>Math.abs(b.ga-b.gb)-Math.abs(a.ga-a.gb) || (b.ga+b.gb)-(a.ga+a.gb))[0];
+  const wild = T.fx.slice().sort((a,b)=>(b.ga+b.gb)-(a.ga+a.gb))[0];
+  return `<div class="panel xtra"><h2>Season awards</h2>
+    <div class="kv"><span>⚔️ Best attack</span><b>${esc(S.mgrs[att.i].name)} (${att.gf} goals)</b></div>
+    <div class="kv"><span>🧱 Best defence</span><b>${esc(S.mgrs[def.i].name)} (${def.ga} conceded)</b></div>
+    <div class="kv"><span>💥 Biggest win</span><b>${esc(S.mgrs[big.a].name)} ${big.ga}–${big.gb} ${esc(S.mgrs[big.b].name)}</b></div>
+    <div class="kv"><span>🍿 Wildest game</span><b>${wild.ga+wild.gb} goals</b></div></div>`;
+}
+const topbar = (title, right) => `<div class="topbar"><h1 style="font-size:1.5rem;display:flex;align-items:center;gap:8px">${CREST_SM}${title}</h1><div class="row" style="margin:0">${right}</div></div>`;
+
+function titleOdds(){
+  const n = S.mgrs.length, pw = S.mgrs.map(m => power(m).total), fx = fixtures(n), wins = Array(n).fill(0), N = 400;
+  for (let s=0; s<N; s++){
+    const pts = Array(n).fill(0), gd = Array(n).fill(0);
+    fx.forEach(([a,b]) => { const d = pw[a]-pw[b], ga = pois(1.6*Math.exp(d/6)), gb = pois(1.6*Math.exp(-d/6));
+      gd[a] += ga-gb; gd[b] += gb-ga; if (ga>gb) pts[a]+=3; else if (gb>ga) pts[b]+=3; else { pts[a]++; pts[b]++; } });
+    let best = 0; for (let i=1;i<n;i++) if (pts[i] > pts[best] || (pts[i] === pts[best] && gd[i] > gd[best])) best = i;
+    wins[best]++;
+  }
+  return S.mgrs.map((m,i) => ({ i, p: Math.round(wins[i]/N*100) })).sort((a,b) => b.p - a.p);
+}
+function oddsPanel(){
+  const o = titleOdds();
+  return `<div class="panel xtra"><h2>📈 Title odds <span class="hint">(400 simulated seasons)</span></h2>
+    ${o.map(r=>`<div class="moneybar"><span>${esc(S.mgrs[r.i].name)}</span><div><i style="width:${Math.max(2,r.p)}%;background:var(--gold)"></i></div><b>${r.p}%</b></div>`).join("")}</div>`;
+}
+function powerPanel(){
+  const rows = S.mgrs.map((m,i)=>({m,...power(m)})).sort((a,b)=>b.total-a.total);
+  return `<div class="panel xtra"><h2>Squad power</h2>${rows.map(r=>`<div class="kv"><span>${esc(r.m.name)} <span class="hint">${r.m.form.split("").join("-")}</span></span><b>${r.total.toFixed(1)}</b></div>`).join("")}</div>`;
+}
+
 // ---------- Screens ----------
+// Each screen = .tv grid with columns .c1 .c2 .c3. Sideways on a phone they sit side by side and fit the screen.
 const V = {
   setup(){
     const saved = localStorage.getItem(KEY);
-    return `<div class="center">${CREST}</div><h1 class="center">Soveer's <span>Bidding War</span></h1>
-    <div class="sub center">Live auction draft. Shout your bids, one person runs the laptop and taps whoever bid.</div>
-    ${saved ? `<div class="panel row"><b>Game in progress.</b><button onclick="resume()">Resume</button><button class="ghost" onclick="localStorage.removeItem(KEY);render()">Delete it</button></div>` : ""}
-    <div class="panel"><h2>Managers</h2>
-      ${setup.names.map((n,i)=>`<div class="row mrow"><span class="hint" style="width:18px">${i+1}</span><input placeholder="Manager ${i+1}" value="${esc(n)}" oninput="setup.names[${i}]=this.value">
-        <select onchange="setup.forms[${i}]=this.value">${Object.entries(FORMATS).map(([k,f])=>`<option value="${k}" ${k===setup.forms[i]?"selected":""}>${f.label}</option>`).join("")}</select>
-        ${setup.names.length>2?`<button class="ghost" onclick="setup.names.splice(${i},1);setup.forms.splice(${i},1);render()">✕</button>`:""}</div>`).join("")}
-      ${setup.names.length<6?`<button class="ghost" onclick="setup.names.push('');setup.forms.push('221');render()">+ Add manager</button>`:""}
-    </div>
-    <div class="panel"><h2>Rules</h2>
-      <div class="row">Format <b>6v6</b> <span class="hint">GK + 5 outfield. Everyone picks their own formation next to their name.</span></div>
-      <div class="row">Budget <select onchange="setup.budget=+this.value">${[100,200,500,1000].map(b=>`<option ${b===setup.budget?"selected":""}>${b}</option>`).join("")}</select> M each</div>
-      <div class="row">Bid step <select onchange="setup.step=+this.value">${[1,5,10].map(b=>`<option ${b===setup.step?"selected":""}>${b}</option>`).join("")}</select> M</div>
-      <div class="row">Timer <select onchange="setup.timer=+this.value">${[[0,"Off (tap SOLD yourself)"],[10,"10s"],[15,"15s"],[20,"20s"],[30,"30s"]].map(([v,l])=>`<option value="${v}" ${v===setup.timer?"selected":""}>${l}</option>`).join("")}</select> <span class="hint">resets on every bid</span></div>
-      <div class="row">Players <select onchange="setup.pool=this.value"><option value="all" ${setup.pool==="all"?"selected":""}>All players (${RAW.length})</option><option value="elite" ${setup.pool==="elite"?"selected":""}>Elite only (87+)</option></select></div>
-      <div class="row">League <select onchange="setup.legs=+this.value"><option value="1" ${setup.legs===1?"selected":""}>Play everyone once (shorter)</option><option value="2" ${setup.legs===2?"selected":""}>Home and away (twice)</option><option value="3" ${setup.legs===3?"selected":""}>Three times</option></select></div>
-      <div class="row">Player order <select onchange="setup.order=this.value">${Object.entries(ORDERS).map(([k,l])=>`<option value="${k}" ${k===setup.order?"selected":""}>${l}</option>`).join("")}</select></div>
-      <ul class="hint">
+    return `<div class="tv tv-setup">
+    <div class="c1"><div class="center">${CREST}</div><h1 class="center">Soveer's <span>Bidding War</span></h1>
+      <div class="sub center">Live auction draft. Shout your bids, one person runs the laptop and taps whoever bid.</div>
+      ${saved ? `<div class="panel row"><b>Game in progress.</b><button onclick="resume()">Resume</button><button class="ghost" onclick="localStorage.removeItem(KEY);render()">Delete it</button></div>` : ""}
+      <div class="err" id="err"></div>
+      <button class="big startbtn lsonly" onclick="startGame()">Start the auction</button>
+      <ul class="hint tips">
         <li>Bidding opens at 1M. Someone shouts a bid, the auctioneer taps their name (or presses their number key).</li>
         <li>Jump bids: tap +5 / +10 / +25 first, then the name. Or type an exact amount in the custom box, then tap the name.</li>
         <li>Elite only = 87+ players. If there aren't enough at a position for everyone, the next best fill in.</li>
         <li>You can't bid more than your budget minus 1M for each other empty slot, so nobody gets stuck.</li>
         <li>Keys: <b>1–6</b> = manager bids, <b>Enter</b> = SOLD, <b>Backspace</b> = undo last bid.</li>
-      </ul>
+      </ul></div>
+    <div class="c2"><div class="panel"><h2>Managers</h2>
+      ${setup.names.map((n,i)=>`<div class="row mrow"><span class="hint" style="width:18px">${i+1}</span><input placeholder="Manager ${i+1}" value="${esc(n)}" oninput="setup.names[${i}]=this.value">
+        <select onchange="setup.forms[${i}]=this.value">${Object.entries(FORMATS).map(([k,f])=>`<option value="${k}" ${k===setup.forms[i]?"selected":""}>${f.label}</option>`).join("")}</select>
+        ${setup.names.length>2?`<button class="ghost" onclick="setup.names.splice(${i},1);setup.forms.splice(${i},1);render()">✕</button>`:""}</div>`).join("")}
+      ${setup.names.length<6?`<button class="ghost" onclick="setup.names.push('');setup.forms.push('221');render()">+ Add manager</button>`:""}
     </div>
-    <div class="err" id="err"></div>
-    <button class="big" onclick="startGame()">Start the auction</button>`;
+    <div class="panel xtra"><h2>Formations</h2>${Object.entries(FORMATS).map(([k,f])=>{ const c = pos => f.slots.filter(x=>x===pos).length;
+      return `<div class="kv"><span>${f.label}</span><b>${c("DEF")} DEF · ${c("MID")} MID · ${c("FWD")} FWD</b></div>`; }).join("")}
+      <div class="hint" style="margin-top:6px">More forwards = more goals, but you'll fight over strikers in the auction.</div></div></div>
+    <div class="c3"><div class="panel"><h2>Rules</h2>
+      <div class="row">Format <b>6v6</b> <span class="hint">GK + 5 outfield, pick formations next to names</span></div>
+      <div class="row">Budget (M) <select onchange="setup.budget=+this.value">${[100,200,500,1000].map(b=>`<option ${b===setup.budget?"selected":""}>${b}</option>`).join("")}</select></div>
+      <div class="row">Bid step (M) <select onchange="setup.step=+this.value">${[1,5,10].map(b=>`<option ${b===setup.step?"selected":""}>${b}</option>`).join("")}</select></div>
+      <div class="row">Timer <select onchange="setup.timer=+this.value">${[[0,"Off (tap SOLD yourself)"],[10,"10s"],[15,"15s"],[20,"20s"],[30,"30s"]].map(([v,l])=>`<option value="${v}" ${v===setup.timer?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="row">Players <select onchange="setup.pool=this.value"><option value="all" ${setup.pool==="all"?"selected":""}>All players (${RAW.length})</option><option value="elite" ${setup.pool==="elite"?"selected":""}>Elite only (87+)</option></select></div>
+      <div class="row">League <select onchange="setup.legs=+this.value"><option value="1" ${setup.legs===1?"selected":""}>Play everyone once</option><option value="2" ${setup.legs===2?"selected":""}>Home and away</option><option value="3" ${setup.legs===3?"selected":""}>Three times</option></select></div>
+      <div class="row">Order <select onchange="setup.order=this.value">${Object.entries(ORDERS).map(([k,l])=>`<option value="${k}" ${k===setup.order?"selected":""}>${l}</option>`).join("")}</select></div>
+    </div><button class="big notls" onclick="startGame()">Start the auction</button></div></div>`;
   },
   auction(){
     const p = PLAYERS[S.lot.id], L = S.lot, leader = L.leader !== null ? S.mgrs[L.leader] : null;
     const remaining = S.mgrs.reduce((a,m)=>a+left(m),0);
     const jumps = [S.step, 5, 10, 25].filter((v,i,a)=>a.indexOf(v)===i && v>=S.step);
-    return `<div class="topbar"><h1 style="font-size:1.5rem;display:flex;align-items:center;gap:8px">${CREST_SM}Soveer's <span>Bidding War</span></h1>
-      <div class="row"><span class="pill">Lot ${S.lotNo}</span><span class="pill">${remaining} slots left</span><button class="ghost" onclick="if(confirm('Quit this game?'))newGame()">Quit</button></div></div>
-    <div class="layout"><div>
-      <div class="panel">
+    return topbar(`Soveer's <span>Bidding War</span>`, `<span class="pill">Lot ${S.lotNo}</span><span class="pill">${remaining} slots left</span><button class="ghost" onclick="if(confirm('Quit this game?'))newGame()">Quit</button>`) +
+    `<div class="tv ${S.mgrs.length>4?"tv-many":""}">
+    <div class="c1"><div class="panel">
         <div class="stage">${card(p)}
           <div class="price"><div class="hint">${leader ? "Current bid" : "Opening bid"}</div>
             <div class="amt ${S._flash?"flash":""}">${leader ? L.bid : nextPrice()}M</div>
             <div class="who">${leader ? esc(leader.name) : "<span class='hint'>No bids yet</span>"}</div>
             <div class="timer" id="timer">${S.timer ? "" : "&nbsp;"}</div></div>
         </div>
-        <div class="steps"><span class="hint" style="align-self:center">Next bid +</span>${jumps.map(v=>`<button class="${L.inc===v&&!customOK()?"on":""}" onclick="setInc(${v})">${v}M</button>`).join("")}
+        ${L.hist.length ? `<div class="history">${L.hist.slice(-5).map(h=>`${esc(S.mgrs[h.i].name)} ${h.amt}M`).join(" → ")}</div>` : ""}
+      </div>${lotInfo(p)}</div>
+    <div class="c2"><div class="panel">
+        <div class="steps"><span class="hint lbl" style="align-self:center">Next bid +</span>${jumps.map(v=>`<button class="${L.inc===v&&!customOK()?"on":""}" onclick="setInc(${v})">${v}M</button>`).join("")}
           <span class="hint lbl" style="align-self:center;margin-left:8px">or exactly</span>
-          <input id="custom" type="number" min="1" placeholder="custom" style="width:110px" value="${L.custom??""}" oninput="setCustom(this.value)"><span class="lbl" style="align-self:center">M</span></div>
-        <div class="hint center chint" style="min-height:1.2em">${L.custom && !customOK() ? `<span style="color:var(--bad)">Custom bid has to be more than ${L.bid}M</span>` : customOK() ? `Type the amount, then tap who bid it` : ""}</div>
+          <input id="custom" type="number" inputmode="numeric" min="1" placeholder="custom" style="width:110px" value="${L.custom??""}" oninput="setCustom(this.value)"><span class="lbl" style="align-self:center">M</span></div>
+        <div class="hint center chint" style="min-height:1.2em">${L.custom && !customOK() ? `<span style="color:var(--bad)">Custom bid has to be more than ${L.bid}M</span>` : customOK() ? `Now tap who bid ${L.custom}M` : ""}</div>
         <div class="bidders">${S.mgrs.map((m,i)=>{
           const need = needs(m,p.pos) > 0, lead = L.leader === i;
-          const meta = !need ? `${p.pos} slots full` : lead ? "leading" : nextPrice() > maxBid(m) ? `max ${maxBid(m)}M, can't` : `bid ${nextPrice()}M`;
+          const meta = !need ? `${p.pos} full` : lead ? "leading" : nextPrice() > maxBid(m) ? `max ${maxBid(m)}M` : `bid ${nextPrice()}M`;
           return `<button class="bidder ${lead?"leading":""}" ${canBid(i)?"":"disabled"} onclick="raise(${i})">
-            <div class="nm">${esc(m.name)}</div><div class="meta">${meta} · ${m.budget}M left</div><div class="key">key ${i+1}</div></button>`;
+            <div class="nm">${esc(m.name)}</div><div class="meta">${meta}<span class="ml"> · ${m.budget}M left</span></div><div class="key">key ${i+1}</div></button>`;
         }).join("")}</div>
-        <div class="row" style="justify-content:center;margin-top:16px">
+        <div class="row soldrow" style="justify-content:center;margin-top:14px">
           <button class="sold" onclick="sell()">${leader ? `🔨 SOLD to ${esc(leader.name)}` : "⏭ No bids, skip"}</button>
-          <button class="ghost" onclick="undo()" ${L.hist.length?"":"disabled"}>↩ Undo bid</button>
+          <button class="ghost" onclick="undo()" ${L.hist.length?"":"disabled"}>↩ Undo</button>
         </div>
-        ${L.hist.length ? `<div class="history">${L.hist.slice(-6).map(h=>`${esc(S.mgrs[h.i].name)} ${h.amt}M`).join(" → ")}</div>` : ""}
-      </div>
-      ${S.log.length?`<div class="panel hint">${S.log.slice(0,6).map(esc).join("<br>")}</div>`:""}
-    </div>
-    <div><h2>Squads</h2>${board(p.pos)}</div></div>`;
+      </div>${recentSales(6)}</div>
+    <div class="c3"><h2 class="sqh">Squads</h2><div class="boardg">${board(p.pos)}</div></div></div>`;
   },
   sold(){
-    return `<div class="layout"><div>
-      <div class="panel center">${card(PLAYERS[S.lot.id])}
+    const remaining = S.mgrs.reduce((a,m)=>a+left(m),0);
+    return topbar(`Soveer's <span>Bidding War</span>`, `<span class="pill">Lot ${S.lotNo}</span><span class="pill">${remaining} slots left</span>`) +
+    `<div class="tv ${S.mgrs.length>4?"tv-many":""}">
+    <div class="c1"><div class="panel center">${card(PLAYERS[S.lot.id])}
         <div class="banner"><b>${esc(S.last.text)}</b><div class="hint">${esc(S.last.sub)}</div></div>
-        <p><button class="big" onclick="nextLot()">Next player (Enter)</button></p></div>
-    </div><div><h2>Squads</h2>${board()}</div></div>`;
+        <p style="margin:10px 0 0"><button class="big" onclick="nextLot()">Next player ▶</button></p></div></div>
+    <div class="c2">${draftStats()}${recentSales(6)}</div>
+    <div class="c3"><h2 class="sqh">Squads</h2><div class="boardg">${board()}</div></div></div>`;
   },
   solo(){
     const m = S.mgrs[S.solo.m];
-    return `<div class="center"><h1><span>${esc(m.name)}</span>, nobody else needs these</h1>
-      <div class="sub">Pick one for 1M.</div>
+    return topbar(`Soveer's <span>Bidding War</span>`, `<span class="pill">Lot ${S.lotNo}</span>`) +
+    `<div class="tv tv-wide1">
+    <div class="c1"><div class="panel center"><h2><span class="acc">${esc(m.name)}</span>, nobody else needs these. Pick one for 1M.</h2>
       <div class="options">${S.solo.opts.map(id=>`<div onclick="pickSolo(${id})">${card(PLAYERS[id])}</div>`).join("")}</div></div>
-      <h2 style="margin-top:24px">Squads</h2>${board()}`;
+      <div class="pair">${draftStats()}${recentSales(6)}</div></div>
+    <div class="c3"><h2 class="sqh">Squads</h2><div class="boardg">${board()}</div></div></div>`;
   },
   results(){
     const rows = S.mgrs.map((m,i)=>({m,i,...power(m)})).sort((a,b)=>b.total-a.total);
-    return `<h1>Auction <span>over</span></h1><div class="sub">Squad power = average rating + chemistry (same club +0.5, same nation +0.3, max +4).</div>
-      <div class="panel"><table><tr><th>Manager</th><th>Avg</th><th>Chem</th><th>Power</th><th>Money left</th></tr>
-      ${rows.map(r=>`<tr><td><b>${esc(r.m.name)}</b></td><td>${r.avg.toFixed(1)}</td><td>+${r.chem.toFixed(1)} <span class="hint">(${r.club} club, ${r.nat} nation)</span></td><td><b>${r.total.toFixed(1)}</b></td><td>${r.m.budget}M</td></tr>`).join("")}</table></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">${board()}</div>
-      <p class="center"><button class="big" onclick="playLeague()">⚽ Play the league</button></p>`;
+    return topbar(`Auction <span>over</span>`, `<button class="big" onclick="playLeague()">⚽ Play the league</button>`) +
+    `<div class="tv tv-res">
+    <div class="c1"><div class="panel"><table><tr><th>Manager</th><th>Avg</th><th>Chem</th><th>Power</th><th>Left</th></tr>
+      ${rows.map(r=>`<tr><td><b>${esc(r.m.name)}</b></td><td>${r.avg.toFixed(1)}</td><td>+${r.chem.toFixed(1)}</td><td><b>${r.total.toFixed(1)}</b></td><td>${r.m.budget}M</td></tr>`).join("")}</table>
+      <div class="hint" style="margin-top:6px">Power = avg rating + chemistry (same club +0.5, same nation +0.3, max +4)</div></div>
+      ${auctionAwards()}</div>
+    <div class="c3"><div class="boardg wide">${board()}${oddsPanel()}</div></div></div>`;
   },
   match(){
     const T = S.tour, M = T.fx[T.idx], A = S.mgrs[M.a], B = S.mgrs[M.b];
@@ -686,43 +899,42 @@ const V = {
     const icon = { goal:"⚽", save:"🧤", post:"😱", miss:"💨", card:"🟨" };
     const goalsBy = side => M.ev.slice(0, live.shown).filter(e => e.type==="goal" && e.side===side).map(e => e.scorer);
     const lineup = (m, side) => { const g = goalsBy(side);
-      const rk = {GK:0,DEF:1,MID:2,FWD:3}; return m.squad.slice().sort((x,y)=>rk[x.p.pos]-rk[y.p.pos]).map(e => `<div class="slot"><span class="p">${e.p.pos}</span><span class="n">${e.p.f} ${esc(e.p.n)}</span><span>${"⚽".repeat(g.filter(x=>x===e.p.n).length)}</span></div>`).join(""); };
-    const stat = (label, x, y) => `<div class="row" style="justify-content:space-between;margin:4px 0"><b>${x}</b><span class="hint">${label}</span><b>${y}</b></div>`;
+      const rk = {GK:0,DEF:1,MID:2,FWD:3}; return m.squad.slice().sort((x,y)=>rk[x.p.pos]-rk[y.p.pos]).map(e => `<div class="slot"><span class="p">${e.p.pos}</span><span class="n"><span class="fn">${e.p.f} ${esc(e.p.n)}</span><span class="sn">${esc(shortName(e.p.n))}</span></span><span>${"⚽".repeat(g.filter(x=>x===e.p.n).length)}</span></div>`).join(""); };
+    const stat = (label, x, y) => `<div class="kv"><b>${x}</b><span class="hint">${label}</span><b>${y}</b></div>`;
     const sh = live.done ? M.shots : M.shots.map(v => Math.round(v*frac)), so = live.done ? M.sot : M.sot.map(v => Math.round(v*frac));
     const table = leagueTable(T.fx.slice(0, T.idx + (live.done?1:0)));
-    return `<div class="topbar"><h1 style="font-size:1.5rem;display:flex;align-items:center;gap:8px">${CREST_SM}Soveer's <span>League</span></h1>
-      <div class="row"><span class="pill">Match ${T.idx+1} of ${T.fx.length}</span>
-      ${Object.keys(SPEEDS).map(s=>`<button class="${T.speed===s?"on":"ghost"}" style="${T.speed===s?"background:var(--acc);color:#06210f":""}" onclick="setSpeed('${s}')">${s}</button>`).join("")}
-      ${live.done?"":`<button class="ghost" onclick="finishMatch()">Skip to FT</button>`}</div></div>
-    <div class="layout"><div>
-      <div class="panel center ${live.flash!==null&&live.min===live.flashAt?"goalflash":""}">
-        <div class="scoreline"><div class="team">${esc(A.name)}</div><div class="score">${sc[0]} – ${sc[1]}</div><div class="team">${esc(B.name)}</div></div>
-        <div class="clock ${live.done?"ft":""}">${clockText(live.min, M)}</div>
+    return topbar(`Soveer's <span>League</span>`, `<span class="pill">Match ${T.idx+1} of ${T.fx.length}</span>
+      ${Object.keys(SPEEDS).map(s=>`<button class="${T.speed===s?"":"ghost"}" style="${T.speed===s?"background:var(--acc);color:#06210f":""}" onclick="setSpeed('${s}')">${s}</button>`).join("")}
+      ${live.done?"":`<button class="ghost" onclick="finishMatch()">Skip to FT</button>`}`) +
+    `<div class="tv tv-match">
+    <div class="c1"><div class="panel center scorebox ${live.flash!==null&&live.min===live.flashAt?"goalflash":""}">
+        <div class="scoreline"><div class="team">${esc(A.name)}</div><div class="score">${sc[0]}–${sc[1]}</div><div class="team">${esc(B.name)}</div></div>
+        <div class="clock ${live.done?"ft":""}">${clockText(live.min, M)}${live.done ? ` · ${sc[0]===sc[1]?"Draw!":`${esc((sc[0]>sc[1]?A:B).name)} wins!`}` : ""}</div>
         <div class="bar"><div style="width:${frac*100}%"></div></div>
         ${live.flash!==null?`<div class="goalbig" ${live.min!==live.flashAt?'style="animation:none"':""}>GOOOAL! ${esc(S.mgrs[live.flash?M.b:M.a].name)}</div>`:""}
-        ${live.done ? `<div class="banner"><b>${sc[0]===sc[1]?"It's a draw!":`${esc((sc[0]>sc[1]?A:B).name)} wins!`}</b></div>
-          <p><button class="big" onclick="nextMatch()">${T.idx+1<T.fx.length?"Next match ▶ (Space)":"🏆 Final table (Space)"}</button></p>` : ""}
+        ${live.done ? `<p style="margin:8px 0 0"><button class="big" onclick="nextMatch()">${T.idx+1<T.fx.length?"Next match ▶":"🏆 Final table"}</button></p>` : ""}
       </div>
-      <div class="panel"><h2>Commentary</h2><div class="feed">${evs.length ? evs.map(e=>`<div class="ev ${e.type}"><span class="m">${e.min>90?`90+${e.min-90}`:e.min}'</span>${icon[e.type]} <b>${esc(S.mgrs[e.side?M.b:M.a].name)}:</b> ${esc(e.text)}</div>`).join("") : `<div class="hint">Kick-off! ${esc(A.name)} vs ${esc(B.name)}...</div>`}</div></div>
-    </div><div>
       <div class="panel">${stat("Possession", `${M.poss}%`, `${100-M.poss}%`)}${stat("Shots", sh[0], sh[1])}${stat("On target", so[0], so[1])}</div>
-      <div class="panel"><h2>Table</h2>${tableHTML(table, [M.a, M.b])}</div>
-      <div class="mgr"><h3>${esc(A.name)}</h3>${lineup(A,0)}</div>
-      <div class="mgr"><h3>${esc(B.name)}</h3>${lineup(B,1)}</div>
-    </div></div>`;
+      ${fixtureList()}</div>
+    <div class="c2"><div class="panel grow"><h2>Commentary</h2><div class="feed">${evs.length ? evs.map(e=>`<div class="ev t-${e.type}"><span class="m">${e.min>90?`90+${e.min-90}`:e.min}'</span>${icon[e.type]} <b>${esc(S.mgrs[e.side?M.b:M.a].name)}:</b> ${esc(e.text)}</div>`).join("") : `<div class="hint">Kick-off! ${esc(A.name)} vs ${esc(B.name)}...</div>`}</div></div></div>
+    <div class="c3"><div class="panel"><h2>Table</h2>${tableHTML(table, [M.a, M.b])}</div>
+      <div class="lineups"><div class="mgr"><h3>${esc(A.name)}</h3>${lineup(A,0)}</div><div class="mgr"><h3>${esc(B.name)}</h3>${lineup(B,1)}</div></div></div></div>`;
   },
   tour(){
     const T = S.tour, table = leagueTable(T.fx), champ = S.mgrs[table[0].i];
     const scorers = {};
     T.fx.forEach(M => M.ev.forEach(e => { if (e.type==="goal"){ const k = e.scorer + "|" + (e.side?M.b:M.a); scorers[k] = (scorers[k]||0) + 1; } }));
     const top = Object.entries(scorers).sort((x,y)=>y[1]-x[1]).slice(0,5);
-    return `<div class="center"><div class="hint">Champion</div><div class="champ">🏆 ${esc(champ.name)}</div></div>
+    return `<div class="tv tv-tour">
+    <div class="c1"><div class="center"><div class="hint">Champion</div><div class="champ">🏆 ${esc(champ.name)}</div></div>
       <div class="panel">${tableHTML(table)}</div>
-      ${top.length?`<div class="panel"><h2>Golden Boot</h2>${top.map(([k,g],i)=>{ const [n,m] = k.split("|"); return `<div class="bidrow"><span>${i===0?"👟 ":""}${esc(n)} <span class="hint">(${esc(S.mgrs[m].name)})</span></span><b>${g}</b></div>`; }).join("")}</div>`:""}
-      <div class="panel"><h2>Results</h2>${T.fx.map(x=>`<div class="bidrow"><span>${esc(S.mgrs[x.a].name)}</span><b>${x.ga} – ${x.gb}</b><span>${esc(S.mgrs[x.b].name)}</span></div>`).join("")}</div>
-      <div class="row" style="justify-content:center"><button onclick="S.phase='results';render()">Back to squads</button><button onclick="playLeague()">Replay the league</button><button class="big" onclick="newGame()">New auction</button></div>`;
+      <div class="row" style="justify-content:center"><button onclick="S.phase='results';render()">Squads</button><button onclick="playLeague()">Replay league</button><button class="big" onclick="newGame()">New auction</button></div>${auctionAwards()}</div>
+    <div class="c2">${top.length?`<div class="panel"><h2>Golden Boot</h2>${top.map(([k,g],i)=>{ const [n,m] = k.split("|"); return `<div class="kv"><span>${i===0?"👟 ":""}${esc(n)} <span class="hint">(${esc(S.mgrs[m].name)})</span></span><b>${g}</b></div>`; }).join("")}</div>`:""}
+      ${seasonAwards(table)}</div>
+    <div class="c3"><div class="panel"><h2>Results</h2>${T.fx.map(x=>`<div class="fx"><span>${esc(S.mgrs[x.a].name)}</span><b>${x.ga}–${x.gb}</b><span>${esc(S.mgrs[x.b].name)}</span></div>`).join("")}</div>${powerPanel()}</div></div>`;
   },
 };
+
 
 function render(flash, keepFocus){
   S && (S._flash = !!flash);
@@ -740,7 +952,7 @@ function startGame(){
   if (new Set(names).size !== names.length) { document.getElementById("err").textContent = "Give everyone a different name."; return; }
   PLAYERS = buildPool(forms, setup.pool);
   S = { legs:setup.legs, players:PLAYERS, step:setup.step, timer:setup.timer, lotNo:0, queue:buildQueue(setup.order), unsold:[], log:[],
-        mgrs: names.map((name,i) => ({ name, form:forms[i], budget:setup.budget, squad:[] })) };
+        budget0:setup.budget, mgrs: names.map((name,i) => ({ name, form:forms[i], budget:setup.budget, squad:[] })) };
   nextLot();
 }
 document.addEventListener("keydown", e => {
