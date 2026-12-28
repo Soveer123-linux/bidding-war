@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a57"/><stop offset="1" stop-color="#0c2a1a"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c94c"/><stop offset="1" stop-color="#b8862a"/></linearGradient>
+  </defs>
+  <path d="M100 6 L190 34 V118 C190 178 142 220 100 234 C58 220 10 178 10 118 V34 Z" fill="url(#g)" stroke="url(#gold)" stroke-width="8"/>
+  <path d="M100 20 L177 44 V118 C177 170 136 205 100 218 C64 205 23 170 23 118 V44 Z" fill="none" stroke="#f2c94c" stroke-opacity=".45" stroke-width="2"/>
+  <g fill="url(#gold)">
+    <polygon points="70,36 72.9,43 80.4,43.4 74.6,48.2 76.5,55.5 70,51.4 63.5,55.5 65.4,48.2 59.6,43.4 67.1,43"/>
+    <polygon points="100,28 103.5,36.5 112.6,37 105.6,42.8 107.9,51.6 100,46.7 92.1,51.6 94.4,42.8 87.4,37 96.5,36.5"/>
+    <polygon points="130,36 132.9,43 140.4,43.4 134.6,48.2 136.5,55.5 130,51.4 123.5,55.5 125.4,48.2 119.6,43.4 127.1,43"/>
+  </g>
+  <!-- ball -->
+  <g transform="translate(100,112)">
+    <circle r="38" fill="#fff" stroke="#0b1f14" stroke-width="3"/>
+    <polygon points="0,-14 13.3,-4.3 8.2,11.3 -8.2,11.3 -13.3,-4.3" fill="#0b1f14"/>
+    <g stroke="#0b1f14" stroke-width="3">
+      <line x1="0" y1="-14" x2="0" y2="-27"/><line x1="13.3" y1="-4.3" x2="25.7" y2="-8.3"/><line x1="8.2" y1="11.3" x2="15.9" y2="21.8"/>
+      <line x1="-8.2" y1="11.3" x2="-15.9" y2="21.8"/><line x1="-13.3" y1="-4.3" x2="-25.7" y2="-8.3"/>
+    </g>
+    <g fill="#0b1f14">
+      <path d="M-9,-36 L9,-36 L6,-27 L-6,-27 Z"/><path d="M34,-12 L37,5 L28,3 L25,-9 Z"/><path d="M-34,-12 L-37,5 L-28,3 L-25,-9 Z"/>
+      <path d="M22,30 L10,37 L12,28 L19,22 Z"/><path d="M-22,30 L-10,37 L-12,28 L-19,22 Z"/>
+    </g>
+  </g>
+  <!-- gavel -->
+  <g transform="translate(128,142) rotate(-40)">
+    <rect x="-4" y="-2" width="8" height="58" rx="3" fill="#7a4a1e" stroke="#2a1606" stroke-width="2"/>
+    <rect x="-22" y="-16" width="44" height="18" rx="5" fill="url(#gold)" stroke="#5c4310" stroke-width="2.5"/>
+    <rect x="-26" y="-18" width="7" height="22" rx="2" fill="#d9a93a" stroke="#5c4310" stroke-width="2"/>
+    <rect x="19" y="-18" width="7" height="22" rx="2" fill="#d9a93a" stroke="#5c4310" stroke-width="2"/>
+  </g>
+  <!-- ribbon -->
+  <path d="M18 168 H182 L172 182 L182 196 H18 L28 182 Z" fill="#0b1f14" stroke="url(#gold)" stroke-width="3"/>
+  <text x="100" y="188" text-anchor="middle" font-family="DejaVu Sans, Arial Black, sans-serif" font-weight="900" font-size="17" fill="url(#gold)" letter-spacing="1.5">BIDDING WAR</text>
+  <text x="100" y="212" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="800" font-size="11" fill="#f2c94c" letter-spacing="3">SOVEER'S</text>
+</svg>
