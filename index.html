@@ -130,6 +130,58 @@
   .mrow input { flex:1; min-width:0; max-width:260px; }
   .mrow select { flex:none; }
   button { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  /* ---- phone sideways (for AirPlay to the TV) ---- */
+  @media (orientation: landscape) and (max-height: 520px) {
+    #app { max-width:none; padding:6px calc(12px + env(safe-area-inset-right)) 16px calc(12px + env(safe-area-inset-left)); }
+    h1 { font-size:1.2rem; margin:.1em 0; }
+    .sub { margin-bottom:.6em; }
+    .center > svg.crest { height:80px !important; }
+    .topbar { margin-bottom:4px; }
+    .topbar h1 svg.crest { height:30px !important; }
+    .pill { padding:2px 10px; }
+    .topbar button { padding:6px 12px; }
+    .layout { grid-template-columns: 1fr 290px; gap:10px; }
+    .layout > div:last-child { max-height:calc(100vh - 60px); overflow:auto; }
+    .panel { padding:10px; margin-bottom:8px; }
+    .stage { gap:14px; flex-wrap:nowrap; }
+    .card { width:110px; padding:6px; border-radius:12px; }
+    .card .ovr { font-size:1.5rem; }
+    .card .name { font-size:.8rem; margin:3px 0 1px; }
+    .card .flag { font-size:1rem; }
+    .price { min-width:0; }
+    .price .amt { font-size:2.8rem; }
+    .price .who { font-size:1.1rem; margin-top:2px; }
+    .price .timer { margin-top:2px; }
+    .steps { margin-top:6px; flex-wrap:nowrap; }
+    .steps button { padding:4px 10px; }
+    .steps .lbl { display:none; }
+    #custom { width:80px !important; padding:4px 6px; }
+    .chint { min-height:0 !important; font-size:.75rem; }
+    .card div:not([class]) { font-size:.75rem; }
+    .layout > div:first-child > .panel:first-child { padding:8px 10px; }
+    .layout > div:first-child > .panel:first-child .row { margin:6px 0 0; }
+    .bidders { grid-template-columns:repeat(auto-fill,minmax(115px,1fr)); gap:6px; margin-top:6px; }
+    .bidder { padding:7px 6px; }
+    .bidder .nm { font-size:1rem; }
+    .bidder .meta { font-size:.75rem; }
+    .bidder .key { display:none; }
+    button.sold { font-size:1rem; padding:9px 16px; }
+    button.big { font-size:1rem; padding:10px 16px; }
+    .history { margin-top:4px; }
+    .mgr { font-size:.78rem; padding:6px 8px; margin-bottom:6px; }
+    .options .card { width:130px; }
+    .banner { padding:8px; margin-top:8px; }
+    .banner b { font-size:1.2rem; }
+    .scoreline .team { font-size:1.1rem; }
+    .score { font-size:2.6rem; min-width:120px; }
+    .clock { font-size:1.1rem; }
+    .goalbig { font-size:1.8rem; margin-top:4px; }
+    .feed { max-height:calc(100vh - 250px); min-height:90px; }
+    .ev { padding:5px 8px; font-size:.85rem; }
+    td, th { padding:3px 6px; font-size:.85rem; }
+    input, select { font-size:16px; }
+    .champ { font-size:1.8rem; }
+  }
 </style>
 </head>
 <body>
@@ -586,9 +638,9 @@ const V = {
             <div class="timer" id="timer">${S.timer ? "" : "&nbsp;"}</div></div>
         </div>
         <div class="steps"><span class="hint" style="align-self:center">Next bid +</span>${jumps.map(v=>`<button class="${L.inc===v&&!customOK()?"on":""}" onclick="setInc(${v})">${v}M</button>`).join("")}
-          <span class="hint" style="align-self:center;margin-left:8px">or exactly</span>
-          <input id="custom" type="number" min="1" placeholder="custom" style="width:110px" value="${L.custom??""}" oninput="setCustom(this.value)"><span style="align-self:center">M</span></div>
-        <div class="hint center" style="min-height:1.2em">${L.custom && !customOK() ? `<span style="color:var(--bad)">Custom bid has to be more than ${L.bid}M</span>` : customOK() ? `Type the amount, then tap who bid it` : ""}</div>
+          <span class="hint lbl" style="align-self:center;margin-left:8px">or exactly</span>
+          <input id="custom" type="number" min="1" placeholder="custom" style="width:110px" value="${L.custom??""}" oninput="setCustom(this.value)"><span class="lbl" style="align-self:center">M</span></div>
+        <div class="hint center chint" style="min-height:1.2em">${L.custom && !customOK() ? `<span style="color:var(--bad)">Custom bid has to be more than ${L.bid}M</span>` : customOK() ? `Type the amount, then tap who bid it` : ""}</div>
         <div class="bidders">${S.mgrs.map((m,i)=>{
           const need = needs(m,p.pos) > 0, lead = L.leader === i;
           const meta = !need ? `${p.pos} slots full` : lead ? "leading" : nextPrice() > maxBid(m) ? `max ${maxBid(m)}M, can't` : `bid ${nextPrice()}M`;
@@ -682,7 +734,7 @@ function render(flash, keepFocus){
 function resume(){ S = JSON.parse(localStorage.getItem(KEY)); PLAYERS = S.players; if (S.phase === "match") return startMatch(); render(); if (S.phase === "auction") startTimer(); }
 function newGame(){ stopTimer(); stopMatch(); localStorage.removeItem(KEY); S = null; render(); }
 function startGame(){
-  const keep = setup.names.map((s,i)=>[s.trim(), setup.forms[i]]).filter(x=>x[0]);
+  const keep = setup.names.map((s,i)=>[s.trim(), setup.forms[i] || "221"]).filter(x=>x[0]);
   const names = keep.map(x=>x[0]), forms = keep.map(x=>x[1]);
   if (names.length < 2) { document.getElementById("err").textContent = "Need at least 2 managers."; return; }
   if (new Set(names).size !== names.length) { document.getElementById("err").textContent = "Give everyone a different name."; return; }
